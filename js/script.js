@@ -9,24 +9,38 @@ const taxExclude = document.querySelector('#tax-exclude');
 
 // 税率の定数
 const TAX_RATE = 0.10;
-const TAX_RATE_8 = 0.08;
+// const TAX_RATE_8 = 0.08;
 
-// 外税計算の関数
+
+/**
+ * 外税計算の関数
+ * @param {number} amount 
+ * @returns {Object} 税抜金額と税額を返す
+ */
 const calcTaxInclude = (amount) => {
     const tax = Math.floor(amount * TAX_RATE);
     const incAmount = amount + tax;
+
     return { incAmount, tax };
 };
 
-// 内税計算の関数
+
+/**
+ * 内税計算の関数
+ * @param {number} amount 
+ * @returns {Object} 税抜金額と税額を返す
+ */
 const calcTaxExclude = (amount) => {
     const exAmount = Math.floor(amount / (1 + TAX_RATE));
     const tax = amount - exAmount;
-    console.log({ exAmount, tax })
+
     return { exAmount, tax };
 };
 
-// 計算ボタンのイベントリスナー
+
+/**
+ * 計算ボタンのイベントリスナー
+ */
 btnCalc.addEventListener('click', () => {
     // 金額の取得
     const amount = amountInput.value;
@@ -39,6 +53,7 @@ btnCalc.addEventListener('click', () => {
     //     amount === '0'// 👈これはtruthyなので❌
     // ) {
     if (!amount || amount === '0') {
+        // もしくは if (amont === '' || amount === '0') {
         // もしくは if (Number.isNaN(amount) || amount <= 0) {
         alert('金額を入力してください');
         amountInput.focus();
@@ -59,12 +74,17 @@ btnCalc.addEventListener('click', () => {
     taxExclude.textContent = resultExclude.tax;
 });
 
-// クリアボタンのイベントリスナー
+/**
+ * クリアボタンのイベントリスナー
+ */
 btnClear.addEventListener('click', () => {
+    // 各数値をクリアにする
     amountInput.value = '';
     amountInclude.textContent = '';
     taxInclude.textContent = '';
     amountExclude.textContent = '';
     taxExclude.textContent = '';
+
+    // 入力欄にフォーカスを当てる
     amountInput.focus();
 });
