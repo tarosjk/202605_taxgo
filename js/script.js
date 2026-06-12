@@ -49,7 +49,7 @@ btnCalc.addEventListener('click', () => {
     // if (amount === '' ||
     //     amount === undefined ||
     //     amount === null ||
-    //     amount === NaN || // 👈これも常にfalseなので❌ (数字であってもfalse 0 === NaN, NaN === NaN はfalse)
+    //     amount === NaN || // 👈これも常にfalseなので❌ (数字以外であってもfalse 'あいうえお' === NaN, NaN === NaN も false)
     //     amount === '0'// 👈これはtruthyなので❌
     // ) {
     if (!amount || amount === '0') {
