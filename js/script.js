@@ -15,7 +15,7 @@ const TAX_RATE = 0.10;
 /**
  * 外税計算の関数
  * @param {number} amount 
- * @returns {Object} 税抜金額と税額を返す
+ * @returns {Object} 税込金額と税額を返す
  */
 const calcTaxInclude = (amount) => {
     const tax = Math.floor(amount * TAX_RATE);
